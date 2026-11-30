@@ -825,6 +825,18 @@ export const PRODUCTS = [
       `${BASE_IMAGE_URL}/YZSTUDIO_EC015_ICHIGO_3_tbdusu`,
     ],
   },
+  {
+    id: 'YZSTUDIO_EC016_YORUICHI',
+    name: 'Shihoin Yoruichi: Shunryu Kokubyo Senki',
+    series: 'Effect Collection',
+    ...BASE_PRODUCT['YZ-BLEACH'],
+    price: 1_950_000,
+    images: [
+      `${BASE_IMAGE_URL}/YZSTUDIO_EC016_YORUICHI_1_cyrf9g`,
+      `${BASE_IMAGE_URL}/YZSTUDIO_EC016_YORUICHI_2_phmxif`,
+      `${BASE_IMAGE_URL}/YZSTUDIO_EC016_YORUICHI_3_rl88jc`,
+    ],
+  },
   //#endregion
   //#region TOY-KATEKYO_HITMAN_REBORN
   {
@@ -1123,6 +1135,18 @@ export const PRODUCTS = [
       `${BASE_IMAGE_URL}/JLSTUDIO_N016_DEIDARA_3_l7texv`,
     ],
   },
+  {
+    id: 'JLSTUDIO_N017_HIRUZEN',
+    name: 'Sarutobi Hiruzen',
+    series: 'Hokage',
+    ...BASE_PRODUCT['JL-NARUTO'],
+    price: 1_550_000,
+    images: [
+      `${BASE_IMAGE_URL}/JLSTUDIO_N017_HIRUZEN_1_vnml1i`,
+      `${BASE_IMAGE_URL}/JLSTUDIO_N017_HIRUZEN_2_yfxdcn`,
+      `${BASE_IMAGE_URL}/JLSTUDIO_N017_HIRUZEN_3_kyznuo`,
+    ],
+  },
   //#endregion
   //#region Z-JUJUTSU_KAISEN
   {
@@ -1297,7 +1321,7 @@ export const PRODUCTS = [
     name: 'Panda & Inumaki Toge',
     series: '',
     ...BASE_PRODUCT['Z-JUJUTSU_KAISEN'],
-    price: 0,
+    price: 2_700_000,
     images: [
       `${BASE_IMAGE_URL}/ZSTUDIO_JK016_PANDA_TOGE_1_fikwbx`,
       `${BASE_IMAGE_URL}/ZSTUDIO_JK016_PANDA_TOGE_2_rvrn2q`,
@@ -1309,7 +1333,7 @@ export const PRODUCTS = [
     name: 'Zenin Maki',
     series: '',
     ...BASE_PRODUCT['Z-JUJUTSU_KAISEN'],
-    price: 0,
+    price: 1_450_000,
     images: [
       `${BASE_IMAGE_URL}/ZSTUDIO_JK017_MAKI_1_vebaru`,
       `${BASE_IMAGE_URL}/ZSTUDIO_JK017_MAKI_2_cnm2gv`,
