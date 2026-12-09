@@ -1147,6 +1147,18 @@ export const PRODUCTS = [
       `${BASE_IMAGE_URL}/JLSTUDIO_N017_HIRUZEN_3_kyznuo`,
     ],
   },
+  {
+    id: 'JLSTUDIO_N018_HIDAN',
+    name: 'Hidan',
+    series: 'Akatsuki',
+    ...BASE_PRODUCT['JL-NARUTO'],
+    price: 1_500_000,
+    images: [
+      `${BASE_IMAGE_URL}/JLSTUDIO_N018_HIDAN_1_whslik`,
+      `${BASE_IMAGE_URL}/JLSTUDIO_N018_HIDAN_2_ejozcb`,
+      `${BASE_IMAGE_URL}/JLSTUDIO_N018_HIDAN_3_u5wmlm`,
+    ],
+  },
   //#endregion
   //#region Z-JUJUTSU_KAISEN
   {

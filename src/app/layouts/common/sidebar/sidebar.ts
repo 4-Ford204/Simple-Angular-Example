@@ -18,16 +18,16 @@ export class Sidebar {
     {
       label: 'Button',
       icon: PrimeIcons.PLAY_CIRCLE,
-      command: () => {
-        this.router.navigateByUrl(APP_ROUTES.BUTTON_SANDBOX);
+      command: async () => {
+        await this.router.navigateByUrl(APP_ROUTES.BUTTON_SANDBOX);
       },
       tooltipOptions: new TooltipOptions({ tooltipLabel: 'Button' }),
     },
     {
       label: 'Chart',
       icon: PrimeIcons.CHART_BAR,
-      command: () => {
-        this.router.navigateByUrl(APP_ROUTES.CHART_SANDBOX);
+      command: async () => {
+        await this.router.navigateByUrl(APP_ROUTES.CHART_SANDBOX);
       },
       tooltipOptions: new TooltipOptions({ tooltipLabel: 'Chart' }),
     },
@@ -38,8 +38,8 @@ export class Sidebar {
         {
           label: 'Timeline',
           icon: PrimeIcons.CHART_LINE,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.TIMELINE_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.TIMELINE_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Timeline' }),
         },
@@ -53,55 +53,55 @@ export class Sidebar {
         {
           label: 'Auto Complete',
           icon: PrimeIcons.BOLT,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.AUTO_COMPLETE_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.AUTO_COMPLETE_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Auto Complete' }),
         },
         {
           label: 'Checkbox',
           icon: PrimeIcons.CHECK_CIRCLE,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.CHECKBOX_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.CHECKBOX_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Checkbox' }),
         },
         {
           label: 'Float Label',
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.FLOAT_LABEL_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.FLOAT_LABEL_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Float Label' }),
         },
         {
           label: 'Date Picker',
           icon: PrimeIcons.CALENDAR_CLOCK,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.DATE_PICKER_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.DATE_PICKER_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Date Picker' }),
         },
         {
           label: 'Multi Select',
           icon: PrimeIcons.CHECK_SQUARE,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.MULTI_SELECT_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.MULTI_SELECT_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Multi Select' }),
         },
         {
           label: 'Rating',
           icon: PrimeIcons.STAR,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.RATING);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.RATING);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Rating' }),
         },
         {
           label: 'Toggle Switch',
           icon: PrimeIcons.TWITCH,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.TOGGLE_SWITCH_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.TOGGLE_SWITCH_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Toggle Switch' }),
         },
@@ -115,16 +115,16 @@ export class Sidebar {
         {
           label: 'Message',
           icon: PrimeIcons.COMMENT,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.MESSAGE_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.MESSAGE_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Message' }),
         },
         {
           label: 'Toast',
           icon: PrimeIcons.WHATSAPP,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.TOAST_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.TOAST_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Toast' }),
         },
@@ -138,8 +138,8 @@ export class Sidebar {
         {
           label: 'Tooltip',
           icon: PrimeIcons.INFO_CIRCLE,
-          command: () => {
-            this.router.navigateByUrl(APP_ROUTES.TOOLTIP_SANDBOX);
+          command: async () => {
+            await this.router.navigateByUrl(APP_ROUTES.TOOLTIP_SANDBOX);
           },
           tooltipOptions: new TooltipOptions({ tooltipLabel: 'Tooltip' }),
         },

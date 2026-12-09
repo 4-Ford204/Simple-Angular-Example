@@ -34,8 +34,8 @@ import { ToggleSwitchComponent } from '../../../shared/ui-components/form/toggle
 export class Header implements OnInit, OnDestroy {
   checked = true;
   items: MenuItem[] = [
-    { label: 'Home', routerLink: ['/'] },
-    { label: 'Sandbox', routerLink: ['/sandbox'] },
+    { label: 'Home', routerLink: [''] },
+    { label: 'Sandbox', routerLink: [APP_ROUTES.SANDBOX] },
     {
       label: 'Samples',
       badge: '2',
@@ -44,7 +44,7 @@ export class Header implements OnInit, OnDestroy {
           label: 'Resume',
           icon: PrimeIcons.BOOK,
           shortcut: '⌘+R',
-          routerLink: ['/samples/resume-sample'],
+          routerLink: [APP_ROUTES.RESUME_SAMPLE],
           target: '_blank',
         },
         { separator: true },
@@ -52,14 +52,15 @@ export class Header implements OnInit, OnDestroy {
           label: 'Envelope',
           icon: PrimeIcons.ENVELOPE,
           shortcut: '⌘+S',
-          routerLink: ['/samples/letter-sample'],
+          routerLink: [APP_ROUTES.LETTER_SAMPLE],
           target: '_blank',
         },
       ],
     },
   ];
   avatarMenuItems: MenuItem[] = [
-    { label: 'Le Tu Huynh Duy', icon: PrimeIcons.USER, routerLink: ['/administration'] },
+    { label: 'Le Tu Huynh Duy', icon: PrimeIcons.USER, routerLink: [APP_ROUTES.ADMINISTRATION] },
+    { label: 'Degree - Certificate', icon: PrimeIcons.ETHEREUM, routerLink: [APP_ROUTES.DEGREE] },
     { separator: true },
     { label: 'Sign Out', icon: PrimeIcons.SIGN_OUT, command: () => this.onSignOutButtonPressed() },
   ];
@@ -83,8 +84,8 @@ export class Header implements OnInit, OnDestroy {
     document.documentElement.classList.toggle('dark-mode', this.checked);
   }
 
-  onSignOutButtonPressed(): void {
+  async onSignOutButtonPressed(): Promise<void> {
     this.authService.signOut();
-    this.router.navigateByUrl(APP_ROUTES.SIGN_IN);
+    await this.router.navigateByUrl(APP_ROUTES.SIGN_IN);
   }
 }
