@@ -1,12 +1,4 @@
-.starfield {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.stars {
+.star {
   position: absolute;
   inset: -50%;
   background-repeat: repeat;
@@ -42,7 +34,7 @@
 }
 
 #astronaut {
-  width: 43px;
+  width: 50px;
   position: absolute;
   right: 20px;
   top: 210px;
