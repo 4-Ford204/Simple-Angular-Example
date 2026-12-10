@@ -1,44 +1,38 @@
 .star {
   position: absolute;
-  inset: -50%;
+  inset: 0;
   background-repeat: repeat;
-  animation: star-move 100s linear infinite;
+  will-change: background-position, opacity;
 }
 
-.stars-small {
+.star-small {
   background-image:
     radial-gradient(1px 1px at 20px 30px, #fff 100%, transparent),
     radial-gradient(1px 1px at 80px 90px, #fff 100%, transparent),
     radial-gradient(1px 1px at 150px 50px, #fff 100%, transparent),
-    radial-gradient(1px 1px at 220px 120px, #fff 100%, transparent);
+    radial-gradient(1px 1px at 220px 120px, #fff 100%, transparent),
+    radial-gradient(1px 1px at 40px 160px, #fff 100%, transparent),
+    radial-gradient(1px 1px at 190px 170px, #fff 100%, transparent);
   background-size: 250px 180px;
-  animation-duration: 100s;
+  animation: star-move 100s linear infinite;
 }
 
-.stars-medium {
+.star-medium {
   background-image:
     radial-gradient(2px 2px at 40px 60px, #fff 100%, transparent),
     radial-gradient(2px 2px at 180px 130px, #fff 100%, transparent),
-    radial-gradient(2px 2px at 250px 30px, #fff 100%, transparent);
+    radial-gradient(2px 2px at 250px 30px, #fff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 100px 180px, #fff 100%, transparent);
   background-size: 300px 200px;
-  animation-duration: 150s;
-  animation-direction: reverse;
+  animation: star-move 100s linear infinite reverse;
 }
 
-.stars-large {
+.star-large {
   background-image:
     radial-gradient(3px 3px at 100px 100px, #fff 100%, transparent),
     radial-gradient(2px 2px at 280px 180px, #fff 100%, transparent);
   background-size: 350px 250px;
   animation: star-twinkle 4s ease-in-out infinite alternate;
-}
-
-#astronaut {
-  width: 50px;
-  position: absolute;
-  right: 20px;
-  top: 210px;
-  animation: spin 4.5s infinite linear;
 }
 
 @keyframes star-move {
@@ -47,13 +41,13 @@
   }
 
   to {
-    transform: translateY(300px);
+    transform: translateY(50%);
   }
 }
 
 @keyframes star-twinkle {
   from {
-    opacity: 0.3;
+    opacity: 0.4;
   }
 
   to {

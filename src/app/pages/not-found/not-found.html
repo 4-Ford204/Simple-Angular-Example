@@ -1,22 +1,27 @@
-<div class="flex min-h-full items-center justify-center overflow-hidden bg-slate-900 text-white">
-  <div class="pointer-events-none absolute inset-0 opacity-50">
-    <div class="star stars-small"></div>
-    <div class="star stars-medium"></div>
-    <div class="star stars-large"></div>
+<div class="flex min-h-full min-w-full items-center justify-center bg-slate-900 text-white">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-50">
+    <div class="star star-small"></div>
+    <div class="star star-medium"></div>
+    <div class="star star-large"></div>
   </div>
 
-  <div class="relative z-10">
-    <h1>404</h1>
+  <div class="z-10 text-center">
+    <span class="text-8xl font-bold">404</span>
 
-    <h3>
-      LOST IN <span>SPACE</span>
-      App-Name? Hmm, looks like that page doesn't exist.
-    </h3>
+    <div>
+      LOST IN
+      <span class="line-through decoration-yellow-500 decoration-2">SPACE</span>
+      ... Looks like that page doesn't exist.
+    </div>
 
-    <img id="astronaut" src="assets/images/astronaut.svg" alt="Astronaut" />
+    <div class="relative">
+      <app-image-component
+        imageClass="absolute top-20 right-20 w-14 animate-spin"
+        src="assets/images/astronaut.svg"
+      />
+      <app-image-component imageClass="w-xl" src="assets/images/planet.svg" />
+    </div>
 
-    <img id="planet" src="assets/images/planet.svg" alt="Planet" />
-
-    <a routerLink="/" class="denied__link">Go Home</a>
+    <app-button-component label="Go Home" (buttonPressed)="onGoHomeButtonPressed()" />
   </div>
 </div>
