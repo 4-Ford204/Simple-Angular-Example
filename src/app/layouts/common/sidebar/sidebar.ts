@@ -47,6 +47,14 @@ export class Sidebar {
       tooltipOptions: new TooltipOptions({ tooltipLabel: 'Data' }),
     },
     {
+      label: 'Degree - Certificate',
+      icon: PrimeIcons.ETHEREUM,
+      command: async () => {
+        await this.router.navigateByUrl(APP_ROUTES.DEGREE_SANDBOX);
+      },
+      tooltipOptions: new TooltipOptions({ tooltipLabel: 'Degree - Certificate' }),
+    },
+    {
       label: 'Form',
       icon: PrimeIcons.BOOK,
       items: [

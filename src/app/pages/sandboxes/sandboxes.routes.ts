@@ -20,6 +20,10 @@ export const SandboxRoutes: Routes = [
         loadChildren: () => import('./data/data.routes').then((m) => m.DataRoutes),
       },
       {
+        path: 'degree-sandbox',
+        loadComponent: () => import('./degree-sandbox/degree-sandbox').then((m) => m.DegreeSandbox),
+      },
+      {
         path: 'form',
         loadChildren: () => import('./form/form.routes').then((m) => m.FormRoutes),
       },

@@ -60,7 +60,11 @@ export class Header implements OnInit, OnDestroy {
   ];
   avatarMenuItems: MenuItem[] = [
     { label: 'Le Tu Huynh Duy', icon: PrimeIcons.USER, routerLink: [APP_ROUTES.ADMINISTRATION] },
-    { label: 'Degree - Certificate', icon: PrimeIcons.ETHEREUM, routerLink: [APP_ROUTES.DEGREE] },
+    {
+      label: 'Degree - Certificate',
+      icon: PrimeIcons.ETHEREUM,
+      routerLink: [APP_ROUTES.DEGREE_SANDBOX],
+    },
     { separator: true },
     { label: 'Sign Out', icon: PrimeIcons.SIGN_OUT, command: () => this.onSignOutButtonPressed() },
   ];

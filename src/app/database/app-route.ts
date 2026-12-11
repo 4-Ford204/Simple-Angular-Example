@@ -5,7 +5,7 @@ export const APP_ROUTES = {
   CHART_SANDBOX: 'sandbox/chart-sandbox',
   CHECKBOX_SANDBOX: 'sandbox/form/checkbox-sandbox',
   DATE_PICKER_SANDBOX: 'sandbox/form/date-picker-sandbox',
-  DEGREE: 'degree',
+  DEGREE_SANDBOX: 'sandbox/degree-sandbox',
   FLOAT_LABEL_SANDBOX: 'sandbox/form/float-label-sandbox',
   HOME: 'home',
   LETTER_SAMPLE: 'samples/letter-sample',
