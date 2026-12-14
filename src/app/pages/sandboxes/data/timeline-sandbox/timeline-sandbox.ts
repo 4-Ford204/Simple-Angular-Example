@@ -53,32 +53,37 @@ export class TimelineSandbox implements OnInit {
   }
 
   fetchUsers() {
-    this.userService.getUsers().then((response: any) => {
-      const users = [
-        ...this.users,
-        ...response.data.map((u: any) => {
-          const [day, month] = u.birthday.split(/[-/]/);
-          return {
-            status: u.name,
-            date: `${month}-${day}`,
-          };
-        }),
-      ];
-      const groupedUsers = Object.values(
-        users.reduce((grouped: any, user: any) => {
-          if (!grouped[user.date]) {
-            grouped[user.date] = { ...user, status: user.status };
-          } else {
-            grouped[user.date].status += `<br>${user.status}`;
-          }
+    this.userService
+      .getUsers()
+      .then((response: any) => {
+        const users = [
+          ...this.users,
+          ...response.data.map((u: any) => {
+            const [, month, day] = u.Birthday.split(/[-T]/);
+            return {
+              status: u.Name,
+              date: `${month}-${day}`,
+            };
+          }),
+        ];
+        const groupedUsers = Object.values(
+          users.reduce((grouped: any, user: any) => {
+            if (!grouped[user.date]) {
+              grouped[user.date] = { ...user, status: user.status };
+            } else {
+              grouped[user.date].status += `<br>${user.status}`;
+            }
 
-          return grouped;
-        }, {})
-      ).sort((a: any, b: any) => a.date.localeCompare(b.date));
-      this.users = groupedUsers;
+            return grouped;
+          }, {})
+        ).sort((a: any, b: any) => a.date.localeCompare(b.date));
+        this.users = groupedUsers;
 
-      setTimeout(() => this.scrollBirthdayTimeline());
-    });
+        setTimeout(() => this.scrollBirthdayTimeline());
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   }
 
   scrollBirthdayTimeline() {
