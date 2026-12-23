@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
-import { APIService } from './api.service';
+import { APIService } from '../core/services/api.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {

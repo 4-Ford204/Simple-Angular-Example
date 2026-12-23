@@ -1,30 +1,88 @@
 import { Injectable, inject } from '@angular/core';
+import { Observable, finalize, shareReplay, tap } from 'rxjs';
 
-import { HttpClient } from '@angular/common/http';
+import { APIService } from './api.service';
+import { TokenType } from '../enums/token-type.enum';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly ACCESS_TOKEN = 'access_token';
-  private readonly DEFAULT_USERNAME = 'adminorh@gmail.com';
-  private readonly DEFAULT_PASSWORD = 'Admin#123';
+  private readonly api = inject(APIService);
+  private regenerateTokenInProgress: Observable<any> | null = null;
 
-  private readonly http = inject(HttpClient);
-
-  getToken(): string | null {
-    return sessionStorage.getItem(this.ACCESS_TOKEN);
+  getAccessToken() {
+    return localStorage.getItem(TokenType.ACCESS_TOKEN);
   }
 
-  signIn(username: string, password: string): boolean {
-    if (username !== this.DEFAULT_USERNAME || password !== this.DEFAULT_PASSWORD) {
-      return false;
+  getRefreshToken() {
+    return localStorage.getItem(TokenType.REFRESH_TOKEN);
+  }
+
+  getExpiration() {
+    return localStorage.getItem(TokenType.EXPIRATION);
+  }
+
+  getCurrentUser() {
+    return localStorage.getItem(TokenType.CURRENT_USER);
+  }
+
+  isExpiredToken(): boolean {
+    const accessToken = this.getAccessToken();
+    const expiration = this.getExpiration();
+
+    if (!accessToken || !expiration) {
+      return true;
     }
 
-    sessionStorage.setItem(this.ACCESS_TOKEN, username);
+    const expirationTime = new Date(expiration).getTime();
 
-    return true;
+    return Number.isNaN(expirationTime) || expirationTime <= Date.now();
+  }
+
+  signIn(username: string, password: string): Observable<any> {
+    return this.api
+      .post<any>('authentication/generatetoken', {
+        Name: username,
+        Password: password,
+      })
+      .pipe(
+        tap((response) => {
+          this.setToken(response);
+          localStorage.setItem(TokenType.CURRENT_USER, username);
+        })
+      );
+  }
+
+  regenerateToken(): Observable<any> {
+    if (this.regenerateTokenInProgress) {
+      return this.regenerateTokenInProgress;
+    }
+
+    this.regenerateTokenInProgress = this.api
+      .post<any>('authentication/regeneratetoken', {
+        Name: this.getCurrentUser(),
+        Token: this.getRefreshToken(),
+      })
+      .pipe(
+        tap((response) => this.setToken(response)),
+        finalize(() => (this.regenerateTokenInProgress = null)),
+        shareReplay(1)
+      );
+
+    return this.regenerateTokenInProgress;
   }
 
   signOut(): void {
-    return sessionStorage.removeItem(this.ACCESS_TOKEN);
+    localStorage.removeItem(TokenType.ACCESS_TOKEN);
+    localStorage.removeItem(TokenType.REFRESH_TOKEN);
+    localStorage.removeItem(TokenType.EXPIRATION);
+    localStorage.removeItem(TokenType.CURRENT_USER);
+  }
+
+  private setToken(response: any): void {
+    if (response?.AccessToken && response?.RefreshToken && response?.Expiration) {
+      localStorage.setItem(TokenType.ACCESS_TOKEN, response.AccessToken);
+      localStorage.setItem(TokenType.REFRESH_TOKEN, response.RefreshToken);
+      localStorage.setItem(TokenType.EXPIRATION, response.Expiration);
+    }
   }
 }

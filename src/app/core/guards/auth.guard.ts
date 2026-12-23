@@ -1,4 +1,5 @@
 import { CanActivateFn, Router } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
 
 import { APP_ROUTES } from '../../database/app-route';
 import { AuthService } from '../services/auth.service';
@@ -8,5 +9,13 @@ export const AuthGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  return authService.getToken() ? true : router.createUrlTree([APP_ROUTES.SIGN_IN]);
+  return !authService.isExpiredToken()
+    ? true
+    : authService.regenerateToken().pipe(
+        map(() => true),
+        catchError(() => {
+          authService.signOut();
+          return of(router.createUrlTree([APP_ROUTES.SIGN_IN]));
+        })
+      );
 };

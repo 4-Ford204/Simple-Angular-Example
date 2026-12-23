@@ -8,6 +8,7 @@ import { FloatLabelInputComponent } from '../../shared/ui-components/form/float-
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { FloatLabelPasswordComponent } from '../../shared/ui-components/form/float-label/float-label-password-component/float-label-password-component';
 import { FormsModule } from '@angular/forms';
+import { HttpStatusCode } from '@angular/common/http';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { Router } from '@angular/router';
@@ -42,16 +43,22 @@ export class SignIn {
     private readonly router: Router
   ) {}
 
-  async onSignInButtonPressed() {
-    if (this.authService.signIn(this.username, this.password)) {
-      this.error = '';
-      await this.router.navigateByUrl(APP_ROUTES.HOME);
-    } else {
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: 'Incorrect username or password',
-      });
-    }
+  onSignInButtonPressed() {
+    this.authService.signIn(this.username, this.password).subscribe({
+      next: async (response) => {
+        this.error = '';
+        await this.router.navigateByUrl(APP_ROUTES.HOME);
+      },
+      error: (error) => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail:
+            error.status === HttpStatusCode.Unauthorized
+              ? 'Incorrect username or password'
+              : 'Unexpected error',
+        });
+      },
+    });
   }
 }
